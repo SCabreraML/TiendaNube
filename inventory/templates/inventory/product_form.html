@@ -1,0 +1,12 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}{% if object %}Update {{ object.name }}{% else %}Create Product{% endif %}{% endblock %}
+
+{% block content %}
+    <h2>{% if object %}Update {{ object.name }}{% else %}Create Product{% endif %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+{% endblock %}

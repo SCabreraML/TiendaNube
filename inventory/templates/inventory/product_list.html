@@ -1,0 +1,43 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+    <h2>Product List</h2>
+
+    <form method="get">
+        <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if perms.inventory.add_product %}
+        <a href="{% url 'inventory:product_create' %}">Add Product</a>
+    {% endif %}
+    <table>
+        <thead>
+            <tr>
+                <th><a href="?sort={% if request.GET.sort == 'name' %}-name{% else %}name{% endif %}&q={{ request.GET.q|default:'' }}">Name</a></th>
+                <th><a href="?sort={% if request.GET.sort == 'price' %}-price{% else %}price{% endif %}&q={{ request.GET.q|default:'' }}">Price</a></th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in object_list %}
+                <tr>
+                    <td><a href="{% url 'inventory:product_detail' product.pk %}">{{ product.name }}</a></td>
+                    <td>{{ product.price }}</td>
+                    <td>{{ product.quantity }}</td>
+                    <td>
+                        {% if perms.inventory.change_product %}
+                            <a href="{% url 'inventory:product_update' product.pk %}">Edit</a>
+                        {% endif %}
+                        {% if perms.inventory.delete_product %}
+                            <a href="{% url 'inventory:product_delete' product.pk %}">Delete</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
