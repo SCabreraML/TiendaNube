@@ -77,16 +77,20 @@ WSGI_APPLICATION = "inventory_system.wsgi.application"
 # It is recommended to use environment variables to store sensitive data
 # For now, we will use placeholder data
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": "inventory_db",
-        "USER": "inventory_user",
-        "PASSWORD": "password",
-        "HOST": "localhost",
-        "PORT": "5432",
+    'default': {
+        'ENGINE': 'mssql',
+        'NAME': 'Tienda',
+        'USER': 'sa',
+        'PASSWORD': '123456',
+        'HOST': '13.58.161.97',
+        'PORT': '1433',
+        'OPTIONS': {
+            'driver': 'ODBC Driver 18 for SQL Server',
+            'trust_server_certificate': True,
+            'encrypt': False,
+        },
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
